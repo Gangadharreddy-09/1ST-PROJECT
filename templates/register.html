@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="form-card">
+        <h1>Patient Registration</h1>
+
+        {% with messages = get_flashed_messages() %}
+          {% for message in messages %}
+            <p class="notice">{{ message }}</p>
+          {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Full name</label>
+            <input name="name" required maxlength="100">
+
+            <label>Email</label>
+            <input type="email" name="email" required maxlength="254">
+
+            <label>Password (minimum 8 characters)</label>
+            <input type="password" name="password"
+                   minlength="8" required>
+
+            <button type="submit">Register Patient</button>
+        </form>
+
+        <a href="/">Back to Home</a>
+    </main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Payment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="form-card">
+        <h1>Demo Payment</h1>
+        <p>Appointment: OP-{{ booking.id }}</p>
+        <p>Patient: {{ booking.name }}</p>
+        <h2>Amount: ₹{{ "%.2f"|format(booking.fee) }}</h2>
+
+        <p>This is a simulated payment. No money will be transferred.</p>
+
+        <form method="POST">
+            <button name="outcome" value="success">
+                Simulate Successful Payment
+            </button>
+            <button class="secondary" name="outcome" value="failure">
+                Simulate Failed Payment
+            </button>
+        </form>
+    </main>
+</body>
+</html>

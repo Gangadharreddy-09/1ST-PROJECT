@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OP Receipt</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="form-card">
+        <h1>Hospital OP Receipt</h1>
+
+        <p><strong>OP Number:</strong> OP-{{ booking.id }}</p>
+        <p><strong>Patient:</strong> {{ booking.name }}</p>
+        <p><strong>Email:</strong> {{ booking.email }}</p>
+        <p><strong>Department:</strong> {{ booking.department }}</p>
+        <p><strong>Doctor:</strong> {{ booking.doctor }}</p>
+        <p><strong>Date:</strong> {{ booking.appointment_date }}</p>
+        <p><strong>Fee:</strong> ₹{{ "%.2f"|format(booking.fee) }}</p>
+        <p><strong>Payment status:</strong> {{ booking.payment_status }}</p>
+
+        {% if booking.verification_hash %}
+        <p><strong>Verification hash:</strong></p>
+        <code class="hash">{{ booking.verification_hash }}</code>
+        <p>Currently a demo hash, not yet a blockchain transaction.</p>
+        {% endif %}
+
+        <button onclick="window.print()">Print Receipt</button>
+        <a href="/">Return Home</a>
+    </main>
+</body>
+</html>

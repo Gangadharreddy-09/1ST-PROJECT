@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book OP Appointment</title>
+  <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="form-card">
+        <h1>Book OP Appointment</h1>
+
+        {% with messages = get_flashed_messages() %}
+          {% for message in messages %}
+            <p class="notice">{{ message }}</p>
+          {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Patient</label>
+            <select name="patient_id" required>
+                <option value="">Select patient</option>
+                {% for patient in patients %}
+                <option value="{{ patient.id }}">{{ patient.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Department</label>
+            <select name="department" required>
+                <option>General Medicine</option>
+                <option>Cardiology</option>
+                <option>Dermatology</option>
+            </select>
+
+            <label>Doctor</label>
+            <select name="doctor" required>
+                <option>Dr. Rao</option>
+                <option>Dr. Kumar</option>
+                <option>Dr. Priya</option>
+            </select>
+
+            <label>Appointment date</label>
+            <input type="date" name="appointment_date" required>
+
+            <p>Demo OP registration fee: ₹200</p>
+            <button type="submit">Continue to Payment</button>
+        </form>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

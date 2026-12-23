@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital OP Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+        header {
+            background: #0f766e;
+            color: white;
+            padding: 20px;
+        }
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 24px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+        a, button {
+            display: inline-block;
+            padding: 12px 18px;
+            margin: 6px 4px 6px 0;
+            border: none;
+            border-radius: 6px;
+            background: #0f766e;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        .empty {
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Hospital OP Registration System</h1>
+        <p>Patient Dashboard</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Welcome, {{ session.get('patient_name', 'Patient') }}!</h2>
+            <p>Manage your outpatient appointments here.</p>
+            <a href="{{ url_for('appointment') }}">Book Appointment</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </section>
+
+        <section class="card">
+            <h2>My Appointments</h2>
+
+            {% if appointments %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Doctor</th>
+                        <th>Department</th>
+                        <th>Date</th>
+                        <th>Fee</th>
+                        <th>Payment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in appointments %}
+                    <tr>
+                        <td>{{ appointment['doctor'] }}</td>
+                        <td>{{ appointment['department'] }}</td>
+                        <td>{{ appointment['appointment_date'] }}</td>
+                        <td>₹{{ appointment['fee'] }}</td>
+                        <td>{{ appointment['payment_status'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="empty">You have no appointments yet. Book your first appointment above.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
